@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه من</title>
+<style>
+  body{font-family:sans-serif;margin:0;padding:16px;background:#f5f5f5}
+  .card{background:#fff;padding:12px;margin:8px 0;border-radius:8px;
+        display:flex;justify-content:space-between;align-items:center}
+  button{background:#0a7;color:#fff;border:0;padding:8px 14px;border-radius:6px}
+</style>
+</head>
+<body>
+<h2>محصولات</h2>
+<div id="list"></div>
+<h3>سبد خرید: <span id="count">0</span> کالا — <span id="total">0</span> تومان</h3>
+<script>
+const products=[
+  {name:"محصول ۱",price:100000},
+  {name:"محصول ۲",price:250000},
+  {name:"محصول ۳",price:75000}
+];
+let count=0,total=0;
+document.getElementById('list').innerHTML=products.map((p,i)=>
+  `<div class="card"><span>${p.name} — ${p.price.toLocaleString('fa')} تومان</span>
+   <button onclick="add(${i})">افزودن</button></div>`).join('');
+function add(i){
+  count++;total+=products[i].price;
+  document.getElementById('count').textContent=count;
+  document.getElementById('total').textContent=total.toLocaleString('fa');
+}
+</script>
+</body>
+</html>
